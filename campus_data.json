@@ -1,0 +1,446 @@
+{
+  "buildings": [
+    {
+      "name": "LIM (Block 01)",
+      "type": "department",
+      "description": "Lovely Institute of Management (LIM) – Block 01. Houses management and administration-related programs at the southern entrance of campus.",
+      "maps_link": "https://maps.google.com/?q=LPU+LIM+Block+01",
+      "events_allowed": true,
+      "keywords": ["lim", "management", "block 1", "block01", "01"]
+    },
+    {
+      "name": "Campus Café (Block 02)",
+      "type": "canteen",
+      "description": "Campus Café – Block 02. A popular student hangout near the main entrance serving snacks, beverages, and quick bites throughout the day.",
+      "maps_link": "https://maps.google.com/?q=LPU+Campus+Cafe+Block+02",
+      "events_allowed": false,
+      "keywords": ["cafe", "canteen", "food", "coffee", "eat", "block 2", "02"]
+    },
+    {
+      "name": "Auditorium (Block 03)",
+      "type": "event_venue",
+      "description": "Main Auditorium – Block 03. Primary large-scale event venue near the entrance gate used for convocations, cultural fests, and major seminars.",
+      "maps_link": "https://maps.google.com/?q=LPU+Auditorium+Block+03",
+      "events_allowed": true,
+      "keywords": ["auditorium", "block 3", "03", "event", "convocation"]
+    },
+    {
+      "name": "LIT Engineering (Block 04)",
+      "type": "department",
+      "description": "Lovely Institute of Technology – Engineering Block 04. Core engineering teaching block near the campus entrance.",
+      "maps_link": "https://maps.google.com/?q=LPU+LIT+Engineering+Block+04",
+      "events_allowed": true,
+      "keywords": ["lit", "engineering", "block 4", "04"]
+    },
+    {
+      "name": "LIT Pharmacy (Block 05)",
+      "type": "department",
+      "description": "LIT Pharmacy – Block 05. Pharmacy classrooms and labs with dispensing and pharmaceutical chemistry facilities.",
+      "maps_link": "https://maps.google.com/?q=LPU+LIT+Pharmacy+Block+05",
+      "events_allowed": true,
+      "keywords": ["pharmacy", "pharma", "block 5", "05"]
+    },
+    {
+      "name": "LIT Architecture (Block 06)",
+      "type": "department",
+      "description": "LIT Architecture – Block 06. Architecture design studios, model-making labs, and drawing halls.",
+      "maps_link": "https://maps.google.com/?q=LPU+LIT+Architecture+Block+06",
+      "events_allowed": true,
+      "keywords": ["architecture", "arch", "design", "block 6", "06"]
+    },
+    {
+      "name": "LIT Pharmacy (Block 07)",
+      "type": "department",
+      "description": "LIT Pharmacy – Block 07. Additional pharmacy block with research labs and advanced pharmaceutical facilities.",
+      "maps_link": "https://maps.google.com/?q=LPU+LIT+Pharmacy+Block+07",
+      "events_allowed": false,
+      "keywords": ["pharmacy", "pharma", "block 7", "07"]
+    },
+    {
+      "name": "Shri Baldev Raj Mittal Hospital (Block 08)",
+      "type": "medical",
+      "description": "On-campus hospital – Block 08. Provides full medical services to students, staff, and the public. Equipped with OPD, emergency, pharmacy, and specialist wards.",
+      "maps_link": "https://maps.google.com/?q=LPU+Mittal+Hospital+Block+08",
+      "events_allowed": false,
+      "keywords": ["hospital", "medical", "health", "doctor", "emergency", "block 8", "08", "mittal"]
+    },
+    {
+      "name": "Girls Hostel 1 (Block 09)",
+      "type": "hostel",
+      "description": "Girls Hostel GH1 – Block 09. Residential accommodation for female students with mess, Wi-Fi, common room, and 24/7 security.",
+      "maps_link": "https://maps.google.com/?q=LPU+Girls+Hostel+1",
+      "events_allowed": false,
+      "keywords": ["girls hostel", "gh1", "girls", "female", "block 9", "09", "hostel"]
+    },
+    {
+      "name": "Girls Hostel 2 (Block 10)",
+      "type": "hostel",
+      "description": "Girls Hostel GH2 – Block 10. Residential accommodation for female students.",
+      "maps_link": "https://maps.google.com/?q=LPU+Girls+Hostel+2",
+      "events_allowed": false,
+      "keywords": ["girls hostel", "gh2", "girls", "female", "block 10", "10", "hostel"]
+    },
+    {
+      "name": "Girls Hostel 3 (Block 11)",
+      "type": "hostel",
+      "description": "Girls Hostel GH3 – Block 11. Residential accommodation for female students.",
+      "maps_link": "https://maps.google.com/?q=LPU+Girls+Hostel+3",
+      "events_allowed": false,
+      "keywords": ["girls hostel", "gh3", "girls", "female", "block 11", "11", "hostel"]
+    },
+    {
+      "name": "Girls Hostel 4 (Block 12)",
+      "type": "hostel",
+      "description": "Girls Hostel GH4 – Block 12. Residential accommodation for female students.",
+      "maps_link": "https://maps.google.com/?q=LPU+Girls+Hostel+4",
+      "events_allowed": false,
+      "keywords": ["girls hostel", "gh4", "girls", "female", "block 12", "12", "hostel"]
+    },
+    {
+      "name": "LIT Polytechnic (Block 13)",
+      "type": "department",
+      "description": "LIT Polytechnic – Block 13. Diploma engineering programs in mechanical, civil, and electrical engineering.",
+      "maps_link": "https://maps.google.com/?q=LPU+LIT+Polytechnic+Block+13",
+      "events_allowed": true,
+      "keywords": ["polytechnic", "diploma", "block 13", "13"]
+    },
+    {
+      "name": "Business Block (Block 14)",
+      "type": "department",
+      "description": "School of Business – Block 14. Dedicated block for MBA, BBA, and commerce classrooms with case study rooms and finance labs.",
+      "maps_link": "https://maps.google.com/?q=LPU+Block+14",
+      "events_allowed": true,
+      "keywords": ["business", "mba", "bba", "commerce", "block 14", "14"]
+    },
+    {
+      "name": "Lovely Mall / UniMall (Block 15)",
+      "type": "facility",
+      "description": "Lovely Mall – Block 15. The main campus shopping complex housing restaurants, food courts, clothing stores, stationery shops, and ATMs.",
+      "maps_link": "https://maps.google.com/?q=LPU+UniMall",
+      "events_allowed": false,
+      "keywords": ["mall", "unimall", "lovely mall", "food", "shopping", "atm", "block 15", "15", "canteen", "eat"]
+    },
+    {
+      "name": "Hotel Management Block (Block 16)",
+      "type": "department",
+      "description": "Hotel Management – Block 16. Classrooms, hospitality training kitchen, and front office simulation labs for hotel and tourism management students.",
+      "maps_link": "https://maps.google.com/?q=LPU+Hotel+Management+Block+16",
+      "events_allowed": true,
+      "keywords": ["hotel management", "hospitality", "tourism", "block 16", "16"]
+    },
+    {
+      "name": "Mall-II (Block 17)",
+      "type": "facility",
+      "description": "Mall-II – Block 17. Secondary campus commercial complex with food stalls, convenience stores, and student services.",
+      "maps_link": "https://maps.google.com/?q=LPU+Mall+II+Block+17",
+      "events_allowed": false,
+      "keywords": ["mall 2", "mall ii", "food", "block 17", "17"]
+    },
+    {
+      "name": "Education Block (Block 18)",
+      "type": "department",
+      "description": "School of Education – Block 18. B.Ed and M.Ed program classrooms, psychology labs, and teacher training facilities.",
+      "maps_link": "https://maps.google.com/?q=LPU+Education+Block+18",
+      "events_allowed": true,
+      "keywords": ["education", "b.ed", "m.ed", "teaching", "block 18", "18"]
+    },
+    {
+      "name": "Auditorium (Block 19)",
+      "type": "event_venue",
+      "description": "Secondary Auditorium – Block 19. Used for departmental seminars, cultural programs, and inter-college events.",
+      "maps_link": "https://maps.google.com/?q=LPU+Auditorium+Block+19",
+      "events_allowed": true,
+      "keywords": ["auditorium", "block 19", "19", "seminar", "event"]
+    },
+    {
+      "name": "LSB (Block 20)",
+      "type": "department",
+      "description": "Lovely School of Business (LSB) – Block 20. Advanced business programs and executive MBA facilities.",
+      "maps_link": "https://maps.google.com/?q=LPU+LSB+Block+20",
+      "events_allowed": true,
+      "keywords": ["lsb", "business", "executive mba", "block 20", "20"]
+    },
+    {
+      "name": "Girls Hostel 5 (Block 21)",
+      "type": "hostel",
+      "description": "Girls Hostel GH5 – Block 21. Residential accommodation for female students in the upper campus zone.",
+      "maps_link": "https://maps.google.com/?q=LPU+Girls+Hostel+5",
+      "events_allowed": false,
+      "keywords": ["girls hostel", "gh5", "girls", "female", "block 21", "21", "hostel"]
+    },
+    {
+      "name": "Girls Hostel 6 (Block 22)",
+      "type": "hostel",
+      "description": "Girls Hostel GH6 – Block 22. Residential accommodation for female students in the upper campus zone.",
+      "maps_link": "https://maps.google.com/?q=LPU+Girls+Hostel+6",
+      "events_allowed": false,
+      "keywords": ["girls hostel", "gh6", "girls", "female", "block 22", "22", "hostel"]
+    },
+    {
+      "name": "Auditorium (Block 23)",
+      "type": "event_venue",
+      "description": "Auditorium – Block 23. Mid-campus event venue used for faculty lectures, workshops, and student presentations.",
+      "maps_link": "https://maps.google.com/?q=LPU+Auditorium+Block+23",
+      "events_allowed": true,
+      "keywords": ["auditorium", "block 23", "23", "event"]
+    },
+    {
+      "name": "Auditorium (Block 24)",
+      "type": "event_venue",
+      "description": "Auditorium – Block 24. Adjacent to Block 23, used jointly for large departmental events and tech fests.",
+      "maps_link": "https://maps.google.com/?q=LPU+Auditorium+Block+24",
+      "events_allowed": true,
+      "keywords": ["auditorium", "block 24", "24", "event"]
+    },
+    {
+      "name": "Engineering Block 25",
+      "type": "department",
+      "description": "Engineering – Block 25. CSE Academic Cluster (Blocks 25–28). Computer Science lecture halls and programming labs.",
+      "maps_link": "https://maps.google.com/?q=LPU+Block+25",
+      "events_allowed": true,
+      "keywords": ["engineering", "cse", "computer science", "block 25", "25"]
+    },
+    {
+      "name": "Engineering Block 26",
+      "type": "department",
+      "description": "Engineering – Block 26. Software development labs and algorithm classrooms in the CSE cluster.",
+      "maps_link": "https://maps.google.com/?q=LPU+Block+26",
+      "events_allowed": true,
+      "keywords": ["engineering", "cse", "block 26", "26"]
+    },
+    {
+      "name": "Engineering Block 27",
+      "type": "department",
+      "description": "Engineering – Block 27. Networking, database management, and cloud computing labs.",
+      "maps_link": "https://maps.google.com/?q=LPU+Block+27",
+      "events_allowed": true,
+      "keywords": ["engineering", "cse", "block 27", "27"]
+    },
+    {
+      "name": "Engineering Block 28",
+      "type": "department",
+      "description": "Engineering – Block 28. Cybersecurity labs and operating systems research labs in the CSE cluster.",
+      "maps_link": "https://maps.google.com/?q=LPU+Block+28",
+      "events_allowed": true,
+      "keywords": ["engineering", "cse", "block 28", "28"]
+    },
+    {
+      "name": "Administrative Block (Block 29)",
+      "type": "admin",
+      "description": "Block 29 – Administrative Block Cluster. Houses admissions, registrar, and student services offices.",
+      "maps_link": "https://maps.google.com/?q=LPU+Administrative+Block+29",
+      "events_allowed": false,
+      "keywords": ["admin", "administration", "registrar", "admissions", "block 29", "29"]
+    },
+    {
+      "name": "Chancellor Office (Block 30)",
+      "type": "admin",
+      "description": "Chancellor's Office – Block 30. Central administrative authority of LPU. Houses the Chancellor's and Vice-Chancellor's offices.",
+      "maps_link": "https://maps.google.com/?q=LPU+Chancellor+Office+Block+30",
+      "events_allowed": false,
+      "keywords": ["chancellor", "vice chancellor", "vc", "admin", "block 30", "30"]
+    },
+    {
+      "name": "Administrative Block (Block 31)",
+      "type": "admin",
+      "description": "Administrative Block – Block 31. Finance, HR, and student affairs departments.",
+      "maps_link": "https://maps.google.com/?q=LPU+Administrative+Block+31",
+      "events_allowed": false,
+      "keywords": ["admin", "administration", "finance", "hr", "block 31", "31"]
+    },
+    {
+      "name": "Administrative Block (Block 32)",
+      "type": "admin",
+      "description": "Administrative Block – Block 32. Examination cell, certification, and academic records offices.",
+      "maps_link": "https://maps.google.com/?q=LPU+Administrative+Block+32",
+      "events_allowed": false,
+      "keywords": ["admin", "exam", "records", "block 32", "32"]
+    },
+    {
+      "name": "Engineering Block 33",
+      "type": "department",
+      "description": "Engineering – Block 33. AI/ML research labs and data science classrooms in the Blocks 32–34 CSE cluster.",
+      "maps_link": "https://maps.google.com/?q=LPU+Block+33",
+      "events_allowed": true,
+      "keywords": ["engineering", "cse", "ai", "ml", "data science", "block 33", "33"]
+    },
+    {
+      "name": "Engineering Block 34",
+      "type": "department",
+      "description": "Engineering – Block 34. Advanced CSE classrooms and project development labs.",
+      "maps_link": "https://maps.google.com/?q=LPU+Block+34",
+      "events_allowed": true,
+      "keywords": ["engineering", "cse", "block 34", "34"]
+    },
+    {
+      "name": "Engineering Block 35",
+      "type": "department",
+      "description": "Engineering – Block 35. Mixed-use engineering labs for multiple disciplines.",
+      "maps_link": "https://maps.google.com/?q=LPU+Block+35",
+      "events_allowed": true,
+      "keywords": ["engineering", "block 35", "35"]
+    },
+    {
+      "name": "ECE Block (Block 36)",
+      "type": "department",
+      "description": "Electronics and Communication Engineering – Block 36. VLSI, embedded systems, signal processing, and communication labs.",
+      "maps_link": "https://maps.google.com/?q=LPU+Block+36",
+      "events_allowed": true,
+      "keywords": ["ece", "electronics", "communication", "vlsi", "embedded", "block 36", "36"]
+    },
+    {
+      "name": "CSE Block (Block 37)",
+      "type": "department",
+      "description": "Computer Science – Block 37. Advanced programming labs, project incubation rooms, and research classrooms.",
+      "maps_link": "https://maps.google.com/?q=LPU+Block+37",
+      "events_allowed": true,
+      "keywords": ["cse", "computer science", "block 37", "37"]
+    },
+    {
+      "name": "Research Block (Block 38)",
+      "type": "research",
+      "description": "Research & Innovation Block – Block 38. Advanced interdisciplinary research labs for postgraduate and PhD scholars.",
+      "maps_link": "https://maps.google.com/?q=LPU+Block+38",
+      "events_allowed": true,
+      "keywords": ["research", "phd", "innovation", "block 38", "38"]
+    },
+    {
+      "name": "Boys Hostel 1 (Block 43)",
+      "type": "hostel",
+      "description": "Boys Hostel BH1 – Block 43. Residential accommodation for male students with mess, Wi-Fi, and recreation facilities.",
+      "maps_link": "https://maps.google.com/?q=LPU+Boys+Hostel+1",
+      "events_allowed": false,
+      "keywords": ["boys hostel", "bh1", "boys", "male", "block 43", "43", "hostel"]
+    },
+    {
+      "name": "Boys Hostel 2 (Block 45)",
+      "type": "hostel",
+      "description": "Boys Hostel BH2 – Block 45. Residential accommodation for male students.",
+      "maps_link": "https://maps.google.com/?q=LPU+Boys+Hostel+2",
+      "events_allowed": false,
+      "keywords": ["boys hostel", "bh2", "boys", "male", "block 45", "45", "hostel"]
+    },
+    {
+      "name": "Boys Hostel 3 (Block 46)",
+      "type": "hostel",
+      "description": "Boys Hostel BH3 – Block 46. Residential accommodation for male students.",
+      "maps_link": "https://maps.google.com/?q=LPU+Boys+Hostel+3",
+      "events_allowed": false,
+      "keywords": ["boys hostel", "bh3", "boys", "male", "block 46", "46", "hostel"]
+    },
+    {
+      "name": "Boys Hostel 4 (Block 47)",
+      "type": "hostel",
+      "description": "Boys Hostel BH4 – Block 47. Residential accommodation for male students.",
+      "maps_link": "https://maps.google.com/?q=LPU+Boys+Hostel+4",
+      "events_allowed": false,
+      "keywords": ["boys hostel", "bh4", "boys", "male", "block 47", "47", "hostel"]
+    },
+    {
+      "name": "Boys Hostel 5 (Block 51)",
+      "type": "hostel",
+      "description": "Boys Hostel BH5 – Block 51. Residential accommodation for male students in the upper campus zone.",
+      "maps_link": "https://maps.google.com/?q=LPU+Boys+Hostel+5",
+      "events_allowed": false,
+      "keywords": ["boys hostel", "bh5", "boys", "male", "block 51", "51", "hostel"]
+    },
+    {
+      "name": "Boys Hostel 6 (Block 52)",
+      "type": "hostel",
+      "description": "Boys Hostel BH6 – Block 52. Residential accommodation for male students in the upper campus zone.",
+      "maps_link": "https://maps.google.com/?q=LPU+Boys+Hostel+6",
+      "events_allowed": false,
+      "keywords": ["boys hostel", "bh6", "boys", "male", "block 52", "52", "hostel"]
+    },
+    {
+      "name": "Academic Block 1 (Block 53)",
+      "type": "department",
+      "description": "Academic Block 1 – Block 53. Multi-discipline classrooms and seminar rooms in the upper campus sector.",
+      "maps_link": "https://maps.google.com/?q=LPU+Academic+Block+1+Block+53",
+      "events_allowed": true,
+      "keywords": ["academic block", "block 53", "53"]
+    },
+    {
+      "name": "Academic Block 2 (Block 54)",
+      "type": "department",
+      "description": "Academic Block 2 – Block 54. Civil and Mechanical Engineering labs including structural testing and fabrication workshop.",
+      "maps_link": "https://maps.google.com/?q=LPU+Academic+Block+2+Block+54",
+      "events_allowed": true,
+      "keywords": ["civil", "mechanical", "academic block", "block 54", "54"]
+    },
+    {
+      "name": "Academic Block 3 / Biotechnology & Agriculture (Block 55)",
+      "type": "department",
+      "description": "Academic Block 3 – Block 55. Biotechnology, Agriculture, and Science labs including genetics, molecular biology, and crop science research.",
+      "maps_link": "https://maps.google.com/?q=LPU+Block+55",
+      "events_allowed": true,
+      "keywords": ["biotech", "agriculture", "science", "academic block", "block 55", "55"]
+    },
+    {
+      "name": "Central Library",
+      "type": "library",
+      "description": "LPU's seven-storey Central Library with reading halls, digital archive access, e-journals, and 24/7 study zones. Located near the engineering cluster.",
+      "maps_link": "https://maps.google.com/?q=LPU+Central+Library",
+      "events_allowed": true,
+      "keywords": ["library", "study", "books", "reading", "digital archive", "e-journal", "central library"]
+    },
+    {
+      "name": "Indoor Sports Complex",
+      "type": "sports",
+      "description": "LPU Indoor Sports Complex with badminton courts, table tennis, gymnasium, boxing ring, and indoor athletics facilities.",
+      "maps_link": "https://maps.google.com/?q=LPU+Indoor+Sports+Complex",
+      "events_allowed": true,
+      "keywords": ["indoor sports", "gym", "badminton", "table tennis", "boxing"]
+    },
+    {
+      "name": "Outdoor Stadium",
+      "type": "sports",
+      "description": "LPU's outdoor stadium with a cricket ground, football field, and 400m athletics track. Primary venue for Sports Day and inter-university meets.",
+      "maps_link": "https://maps.google.com/?q=LPU+Sports+Ground",
+      "events_allowed": true,
+      "keywords": ["stadium", "cricket", "football", "athletics", "sports day", "outdoor"]
+    }
+  ],
+  "events": [
+    {
+      "name": "Tech Fest (Technovation)",
+      "description": "LPU's flagship annual technology festival featuring hackathons, robotics competitions, coding challenges, project expos, and guest lectures from industry leaders."
+    },
+    {
+      "name": "Sports Day (Powerplay)",
+      "description": "The grand inter-department and inter-university sports championship at LPU covering cricket, football, badminton, athletics, and swimming."
+    },
+    {
+      "name": "National Seminar on AI & Emerging Technologies",
+      "description": "A prestigious seminar at LPU bringing together researchers, professors, and industry experts to discuss breakthroughs in Artificial Intelligence, ML, and data science."
+    },
+    {
+      "name": "Coding Club Weekly Meetup",
+      "description": "Weekly meet by LPU's ACM Student Chapter covering competitive programming, open-source contributions, and live coding challenges. All levels welcome."
+    },
+    {
+      "name": "Python & Data Science Workshop",
+      "description": "Hands-on 2-day workshop covering Python, Pandas, Matplotlib, and machine learning with scikit-learn. Hosted by LPU's Tech Society."
+    },
+    {
+      "name": "One India Cultural Fest",
+      "description": "LPU's signature cultural night celebrating India's diversity with music, dance, drama, folk arts, and food stalls from every state."
+    },
+    {
+      "name": "Entrepreneurship Bootcamp",
+      "description": "A 3-day intensive bootcamp where student teams ideate, prototype, and pitch startups to angel investors and VCs at LPU's Innovation Hub."
+    },
+    {
+      "name": "Photography & Design Exhibition",
+      "description": "Student-curated exhibition at LPU showcasing photography, digital art, UI/UX portfolios, and architectural models. Open to all."
+    },
+    {
+      "name": "Industry Leaders Lecture Series",
+      "description": "Sessions featuring CXOs and senior engineers from top companies sharing career insights, industry trends, and live Q&A with LPU students."
+    },
+    {
+      "name": "Green Campus Drive",
+      "description": "LPU's sustainability initiative involving tree plantation, e-waste collection, energy audit awareness drives, and eco-friendly showcases by student clubs."
+    }
+  ]
+}

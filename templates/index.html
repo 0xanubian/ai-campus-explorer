@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Campus Explorer — LPU</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+
+  <!--
+    Fonts:
+    · Outfit  — display headings (geometric, airy, modern)
+    · Nunito  — body text (rounded, open, never looks compressed)
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     MAP OVERLAY MODAL
+══════════════════════════════════════════════════════════ -->
+<div class="map-overlay" id="mapOverlay" onclick="closeMapOnBackdrop(event)">
+  <div class="map-modal">
+
+    <div class="map-modal-header">
+      <div class="map-modal-title">
+        <span class="map-icon-label">🗺️</span>
+        <div>
+          <h2>LPU Campus Site Plan</h2>
+          <p>Lovely Professional University</p>
+        </div>
+      </div>
+      <button class="map-close-btn" onclick="toggleMap()" aria-label="Close map">✕</button>
+    </div>
+
+    <div class="map-modal-body">
+      <img
+        src="{{ url_for('static', filename='campus-map.webp') }}"
+        alt="LPU Campus Map"
+        class="campus-map-img"
+        id="campusMapImg"
+        draggable="false"
+      />
+      <div class="map-zoom-controls">
+        <button onclick="zoomMap(0.2)">＋ Zoom In</button>
+        <button onclick="resetMapZoom()">⊙ Reset</button>
+        <button onclick="zoomMap(-0.2)">－ Zoom Out</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     APP SHELL
+══════════════════════════════════════════════════════════ -->
+<div class="app-shell">
+
+  <!-- ─── SIDEBAR ─────────────────────────────────────── -->
+  <aside class="sidebar">
+
+    <!-- Logo -->
+    <div class="sidebar-logo">
+      <div class="logo-icon">🎓</div>
+      <div class="logo-text">
+        <span class="logo-title">LPU Explorer</span>
+        <span class="logo-sub">AI Campus Guide</span>
+      </div>
+    </div>
+
+    <!-- Campus Map Thumbnail -->
+    <div class="map-preview-card" onclick="toggleMap()" role="button" title="Open campus map">
+      <img
+        src="{{ url_for('static', filename='campus-map.webp') }}"
+        alt="LPU Campus Map"
+        class="map-thumb"
+      />
+      <div class="map-preview-overlay">
+        <span class="map-preview-icon">🗺️</span>
+        <span class="map-preview-text">View Campus Map</span>
+      </div>
+    </div>
+
+    <!-- Quick navigation -->
+    <nav class="sidebar-nav">
+      <p class="nav-label">Blocks &amp; Locations</p>
+
+      <button class="quick-btn" onclick="sendQuery('Where is the Central Library?')">
+        <span class="quick-icon">📚</span> Central Library
+      </button>
+      <button class="quick-btn" onclick="sendQuery('Where is the Admin Block?')">
+        <span class="quick-icon">🏛️</span> Admin Block
+      </button>
+      <button class="quick-btn" onclick="sendQuery('Where is CSE block?')">
+        <span class="quick-icon">💻</span> CSE Block
+      </button>
+      <button class="quick-btn" onclick="sendQuery('Where is Block 36?')">
+        <span class="quick-icon">⚡</span> Block 36 — ECE
+      </button>
+       <button class="quick-btn" onclick="sendQuery('Where is Block 38?')">
+        <span class="quick-icon">🔬</span> Block 38 — Research
+      </button>
+      <button class="quick-btn" onclick="sendQuery('Where is the Uni Mall?')">
+        <span class="quick-icon">🍽️</span> Uni Mall
+      </button>
+      <button class="quick-btn" onclick="sendQuery('Where is the Auditorium?')">
+        <span class="quick-icon">🎭</span> Auditorium
+      </button>
+      <button class="quick-btn" onclick="sendQuery('Where are the boys hostels?')">
+        <span class="quick-icon">🏠</span> Boys Hostels
+      </button>
+      <button class="quick-btn" onclick="sendQuery('Where are the girls hostels?')">
+        <span class="quick-icon">🏡</span> Girls Hostels
+      </button>
+      <button class="quick-btn" onclick="sendQuery('Where is the hospital on campus?')">
+        <span class="quick-icon">🏥</span> Mittal Hospital
+      </button>
+      <button class="quick-btn" onclick="sendQuery('Where is the Sports Complex?')">
+        <span class="quick-icon">⚽</span> Sports Complex
+      </button>
+
+      <p class="nav-label" style="margin-top:16px;">Events</p>
+      <button class="quick-btn event-btn" onclick="sendQuery('What events are happening today?')">
+        <span class="quick-icon">📅</span> Today's Events
+      </button>
+      <button class="quick-btn event-btn" onclick="sendQuery('Are there any workshops this week?')">
+        <span class="quick-icon">🔧</span> Workshops
+      </button>
+      <button class="quick-btn event-btn" onclick="sendQuery('Tell me about Tech Fest at LPU.')">
+        <span class="quick-icon">🚀</span> Tech Fest
+      </button>
+      <button class="quick-btn event-btn" onclick="sendQuery('Tell me about One India Cultural Fest.')">
+        <span class="quick-icon">🎨</span> Cultural Fest
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="status-dot"></div>
+      <span>Gemini 2.5 Flash · LPU</span>
+    </div>
+  </aside>
+
+  <!-- ─── CHAT AREA ────────────────────────────────────── -->
+  <main class="chat-area">
+
+    <!-- Header -->
+    <header class="chat-header">
+      <div class="header-left">
+        <div class="bot-avatar">🤖</div>
+        <div>
+          <h1 class="header-title">AI Campus Explorer</h1>
+          <p class="header-sub">Lovely Professional University · All blocks · All events</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button class="map-header-btn" onclick="toggleMap()" title="View campus map">
+          🗺️ <span class="map-btn-label">Campus Map</span>
+        </button>
+        <div class="header-badge">
+          <span class="pulse-dot"></span> Online
+        </div>
+      </div>
+    </header>
+
+    <!-- Messages -->
+    <div class="messages-container" id="messages">
+
+      <!-- Welcome bubble -->
+      <div class="message bot-message intro-message">
+        <div class="avatar bot-av">🤖</div>
+        <div class="bubble">
+          <p>👋 Welcome to <strong>LPU Campus Explorer</strong>!</p>
+          <p style="margin-top:9px;">I can find any building from <strong>Block 01 to Block 55</strong> — hostels, labs, admin, canteen, hospital and more. I also know today's events.</p>
+          <p style="margin-top:9px;">Try asking:</p>
+          <ul style="margin: 7px 0 0 18px; line-height: 2;">
+            <li><em>"Where is Block 34?"</em></li>
+            <li><em>"Where is the Central Library?"</em></li>
+            <li><em>"What events are happening today?"</em></li>
+            <li><em>"Where is the girls hostel?"</em></li>
+          </ul>
+          <p style="margin-top:10px; font-size:13px; color: var(--text-muted, #888);">
+            Or click 🗺️ <strong>Campus Map</strong> above to explore the site plan.
+          </p>
+        </div>
+      </div>
+
+    </div><!-- /messages -->
+
+    <!-- Typing indicator -->
+    <div class="typing-indicator" id="typingIndicator">
+      <div class="avatar bot-av">🤖</div>
+      <div class="typing-bubble">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <!-- Input area -->
+    <div class="input-area">
+      <div class="input-wrapper">
+        <textarea
+          id="userInput"
+          class="chat-input"
+          placeholder="Ask about blocks, labs, hostels, events…"
+          rows="1"
+          onkeydown="handleKeyDown(event)"
+          oninput="autoResize(this)"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+      <p class="input-hint">
+        <kbd>Enter</kbd> to send &nbsp;·&nbsp; <kbd>Shift+Enter</kbd> for new line
+      </p>
+    </div>
+
+  </main><!-- /chat-area -->
+</div><!-- /app-shell -->
+
+
+<!-- ══════════════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════════ -->
+<script>
+/* ── DOM refs ──────────────────────────────────────────────────────── */
+const $messages   = document.getElementById('messages');
+const $input      = document.getElementById('userInput');
+const $sendBtn    = document.getElementById('sendBtn');
+const $typing     = document.getElementById('typingIndicator');
+const $mapOverlay = document.getElementById('mapOverlay');
+const $mapImg     = document.getElementById('campusMapImg');
+
+/* ── Map zoom state ────────────────────────────────────────────────── */
+let mapScale = 1;
+
+function toggleMap() {
+  $mapOverlay.classList.toggle('active');
+  // Reset zoom on open
+  if ($mapOverlay.classList.contains('active')) {
+    mapScale = 1;
+    $mapImg.style.transform = 'scale(1)';
+  }
+}
+
+function closeMapOnBackdrop(e) {
+  if (e.target === $mapOverlay) toggleMap();
+}
+
+function zoomMap(delta) {
+  mapScale = Math.min(4, Math.max(0.4, mapScale + delta));
+  $mapImg.style.transform = `scale(${mapScale})`;
+  $mapImg.style.transformOrigin = 'top center';
+}
+
+function resetMapZoom() {
+  mapScale = 1;
+  $mapImg.style.transform = 'scale(1)';
+}
+
+/* Close on Escape */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $mapOverlay.classList.contains('active')) toggleMap();
+});
+
+/* ── Textarea auto-resize ──────────────────────────────────────────── */
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 140) + 'px';
+}
+
+/* ── Sidebar quick buttons — fill input AND auto-send ──────────────── */
+function sendQuery(text) {
+  $input.value = text;
+  autoResize($input);
+  sendMessage();
+}
+
+/* ── Enter = send, Shift+Enter = newline ───────────────────────────── */
+function handleKeyDown(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+/* ── Render a message bubble ───────────────────────────────────────── */
+function appendMessage(role, text) {
+  const wrapper = document.createElement('div');
+  wrapper.classList.add('message', role === 'user' ? 'user-message' : 'bot-message');
+
+  /* Avatar */
+  const av = document.createElement('div');
+  av.classList.add('avatar', role === 'user' ? 'user-av' : 'bot-av');
+  av.textContent = role === 'user' ? '🧑' : '🤖';
+
+  /* Bubble */
+  const bubble = document.createElement('div');
+  bubble.classList.add('bubble');
+
+  /* --- Text formatting pipeline ---
+     1. Escape HTML
+     2. Bold **text**
+     3. Italic *text*
+     4. Google Maps URLs → mini map preview card
+     5. Newlines → <br>
+  */
+  let html = text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1</em>');
+
+  /* Replace each maps URL with a mini-preview card */
+  html = html.replace(
+    /(https:\/\/maps\.google\.[^\s&<]+(?:&amp;[^\s<]*)*)/g,
+    (url) => {
+      // Decode any &amp; back to & for the real href
+      const href = url.replace(/&amp;/g, '&');
+      return `
+        <a href="${href}" target="_blank" rel="noopener" class="map-mini-preview">
+          <div class="map-mini-img-wrap">
+            <img src="/static/campus-map.webp" alt="Campus Map" />
+          </div>
+          <div class="map-mini-label">
+            <span class="map-mini-label-top">📍 View on Google Maps</span>
+            <span class="map-mini-label-sub">Tap to open directions</span>
+          </div>
+          <span class="map-mini-arrow">→</span>
+        </a>
+      `;
+    }
+  );
+
+  html = html.replace(/\n/g, '<br>');
+  bubble.innerHTML = html;
+
+  /* Assemble */
+  if (role === 'user') {
+    wrapper.appendChild(bubble);
+    wrapper.appendChild(av);
+  } else {
+    wrapper.appendChild(av);
+    wrapper.appendChild(bubble);
+  }
+
+  $messages.appendChild(wrapper);
+  scrollToBottom();
+
+  /* Trigger CSS entrance animation */
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => wrapper.classList.add('visible'));
+  });
+}
+
+function scrollToBottom() {
+  $messages.scrollTop = $messages.scrollHeight;
+}
+
+/* ── Typing indicator ──────────────────────────────────────────────── */
+function showTyping() {
+  $typing.classList.add('show');
+  scrollToBottom();
+}
+function hideTyping() { $typing.classList.remove('show'); }
+
+/* ── Loading state ─────────────────────────────────────────────────── */
+function setLoading(on) {
+  $sendBtn.disabled  = on;
+  $input.disabled    = on;
+  $sendBtn.classList.toggle('loading', on);
+}
+
+/* ── Main: send message → fetch → render ───────────────────────────── */
+async function sendMessage() {
+  const text = $input.value.trim();
+  if (!text) return;
+
+  appendMessage('user', text);
+  $input.value = '';
+  $input.style.height = 'auto';
+
+  showTyping();
+  setLoading(true);
+
+  try {
+    const res  = await fetch('/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text })
+    });
+    const data = await res.json();
+    hideTyping();
+    appendMessage('bot', data.reply || 'Sorry, no response received.');
+
+  } catch (err) {
+    hideTyping();
+    appendMessage('bot', '⚠️ Network error — make sure the Flask server is running on port 5000.');
+    console.error(err);
+
+  } finally {
+    setLoading(false);
+    $input.focus();
+  }
+}
+
+/* ── Init ──────────────────────────────────────────────────────────── */
+window.addEventListener('load', () => {
+  $input.focus();
+  // Animate welcome message in
+  const intro = document.querySelector('.intro-message');
+  if (intro) setTimeout(() => intro.classList.add('visible'), 180);
+});
+</script>
+
+</body>
+</html>
